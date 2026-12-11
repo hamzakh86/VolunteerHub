@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VolunteerHub — Plateforme de bénévolat et missions solidaires</title>
+  <meta name="description"
+    content="VolunteerHub met en relation des étudiants et des associations locales pour des missions de bénévolat en environnement, éducation, solidarité et culture.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Lien d'accès rapide pour l'accessibilité clavier -->
+  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+
+  <!-- En-tête global et navigation -->
+  <header class="site-header" id="entete">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand" data-page="accueil" aria-label="VolunteerHub, retour à l'accueil">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#vhGrad)" />
+            <path
+              d="M18 27.2C18 27.2 9.5 21.8 9.5 15.2C9.5 12.4 11.7 10.2 14.4 10.2C16.1 10.2 17.4 11 18 12.2C18.6 11 19.9 10.2 21.6 10.2C24.3 10.2 26.5 12.4 26.5 15.2C26.5 21.8 18 27.2 18 27.2Z"
+              stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="18" cy="16.5" r="2.1" fill="#ffffff" />
+            <defs>
+              <linearGradient id="vhGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#006bb6" />
+                <stop offset="1" stop-color="#1894e8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>VolunteerHub</strong>
+          <small>Solidarité étudiante</small>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="btn-menu-mobile" aria-expanded="false"
+        aria-controls="navigation-principale" aria-label="Ouvrir le menu de navigation">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="main-nav" id="navigation-principale" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="#accueil" class="menu-link is-active" data-page="accueil">Accueil</a></li>
+          <li class="nav-item-has-dropdown">
+            <a href="#missions" class="menu-link" data-page="missions">Missions &#9662;</a>
+            <ul class="nav-dropdown" aria-label="Domaines de missions">
+              <li>
+                <a href="#missions" data-goto-domain="environnement">
+                  <span class="dd-icon dd-env" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                  </span>
+                  Environnement
+                </a>
+              </li>
+              <li>
+                <a href="#missions" data-goto-domain="éducation">
+                  <span class="dd-icon dd-edu" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  </span>
+                  Éducation
+                </a>
+              </li>
+              <li>
+                <a href="#missions" data-goto-domain="solidarité">
+                  <span class="dd-icon dd-sol" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                  </span>
+                  Solidarité
+                </a>
+              </li>
+              <li>
+                <a href="#missions" data-goto-domain="culture">
+                  <span class="dd-icon dd-cul" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                  </span>
+                  Culture
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-has-dropdown">
+            <a href="#associations" class="menu-link" data-page="associations">Associations &#9662;</a>
+            <ul class="nav-dropdown" aria-label="Associations par domaine">
+              <li>
+                <a href="#associations" data-assoc-domain="tous">
+                  <span class="dd-icon dd-all" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                  </span>
+                  Toutes les associations
+                </a>
+              </li>
+              <li>
+                <a href="#associations" data-assoc-domain="environnement">
+                  <span class="dd-icon dd-env" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                  </span>
+                  Environnement
+                </a>
+              </li>
+              <li>
+                <a href="#associations" data-assoc-domain="éducation">
+                  <span class="dd-icon dd-edu" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  </span>
+                  Éducation
+                </a>
+              </li>
+              <li>
+                <a href="#associations" data-assoc-domain="solidarité">
+                  <span class="dd-icon dd-sol" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                  </span>
+                  Solidarité
+                </a>
+              </li>
+              <li>
+                <a href="#associations" data-assoc-domain="culture">
+                  <span class="dd-icon dd-cul" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                  </span>
+                  Culture
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a href="#participations" class="menu-link" data-page="participations">
+              Mes participations
+              <span class="nav-badge" id="nav-badge-participations">0</span>
+            </a>
+          </li>
+          <li><a href="#contact" class="menu-link" data-page="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn btn-cta-pill header-cta" data-goto="missions">Trouver une mission</button>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main id="contenu-principal" class="site-main">
+
+    <!-- =========================================================
+         PAGE 1 : ACCUEIL
+         ========================================================= -->
+    <section id="page-accueil" class="page-view is-visible" aria-labelledby="titre-accueil">
+
+      <!-- Bannière principale (Hero) -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="hero-tag">Campus Solidaire • Sousse &amp; Tunisie</span>
+            <hgroup>
+              <h1 id="titre-accueil">Engagez votre talent, <mark class="hero-mark">transformez votre ville</mark>.</h1>
+              <p class="hero-subtitle">
+                La plateforme étudiante qui relie votre énergie aux associations locales en <strong>environnement</strong>,
+                <strong>éducation</strong>, <strong>solidarité</strong> et <strong>culture</strong>.
+                Inscrivez-vous en un clic et valorisez vos heures sur le terrain.
+              </p>
+            </hgroup>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="btn-trouver-mission">
+                Trouver une mission
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" data-goto="associations">
+                Découvrir les associations
+              </button>
+            </div>
+            <ul class="hero-highlights">
+              <li id="hero-nb-missions">Missions locales (données fictives)</li>
+              <li>Inscription simulée sans compte complexe</li>
+              <li>Suivi automatique de vos heures</li>
+            </ul>
+          </div>
+
+          <figure class="hero-media">
+            <img src="images/hero-banner.jpg"
+              alt="Étudiants bénévoles plantant des arbres et préparant des colis solidaires en plein air"
+              title="Bénévoles étudiants en action avec VolunteerHub">
+            <div class="hero-floating-card" aria-hidden="true">
+              <span class="hero-card-pill">10h – 12h &bull; Places ouvertes</span>
+              <strong>+4 domaines d'action</strong>
+              <span>Missions fictives • Sousse</span>
+              <span class="hero-card-bar"><span class="hero-card-bar-fill"></span></span>
+            </div>
+            <figcaption class="hero-media-caption">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Action collective étudiante — Données fictives de démonstration
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Indicateurs simulés -->
+      <section class="section-block" aria-labelledby="titre-indicateurs">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="titre-indicateurs">L'impact VolunteerHub <small class="sim-label">(indicateurs simulés)</small>
+              </h2>
+              <p class="section-desc">Des chiffres actualisés localement selon les missions ouvertes et vos
+                participations enregistrées.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-icon kpi-teal" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </span>
+              <div>
+                <p class="kpi-value" id="kpi-missions-dispo">–</p>
+                <p class="kpi-label">Missions disponibles</p>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-icon kpi-amber" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </span>
+              <div>
+                <p class="kpi-value" id="kpi-heures-benevolat">–</p>
+                <p class="kpi-label">Heures de bénévolat simulées</p>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-icon kpi-blue" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              <div>
+                <p class="kpi-value" id="kpi-places-ouvertes">0</p>
+                <p class="kpi-label">Places restantes ouvertes</p>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-icon kpi-rose" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 21h18" />
+                  <path d="M5 21V7l8-4v18" />
+                  <path d="M19 21V11l-6-4" />
+                </svg>
+              </span>
+              <div>
+                <p class="kpi-value" id="kpi-associations">–</p>
+                <p class="kpi-label">Associations partenaires</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Domaines d'action -->
+      <section class="section-block section-alt" aria-labelledby="titre-domaines">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="titre-domaines">Explorez par domaine d'engagement</h2>
+              <p class="section-desc">Choisissez une cause qui vous tient à cœur pour filtrer immédiatement le
+                catalogue.</p>
+            </div>
+          </div>
+
+          <div class="domain-grid" id="domaines-accueil">
+            <article class="domain-card domain-environnement" data-domain-filter="environnement">
+              <div class="domain-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                </svg>
+              </div>
+              <h3>Environnement</h3>
+              <p>Nettoyage des plages, reboisement urbain, tri sélectif et sensibilisation écologique.</p>
+              <span class="domain-count" id="count-environnement">– missions</span>
+            </article>
+
+            <article class="domain-card domain-education" data-domain-filter="éducation">
+              <div class="domain-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </div>
+              <h3>Éducation</h3>
+              <p>Soutien scolaire, initiation au numérique, ateliers de lecture et mentorat lycéen.</p>
+              <span class="domain-count" id="count-education">– missions</span>
+            </article>
+
+            <article class="domain-card domain-solidarite" data-domain-filter="solidarité">
+              <div class="domain-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </div>
+              <h3>Solidarité</h3>
+              <p>Collectes alimentaires, maraudes étudiantes, kits d'hygiène et accompagnement social.</p>
+              <span class="domain-count" id="count-solidarite">– missions</span>
+            </article>
+
+            <article class="domain-card domain-culture" data-domain-filter="culture">
+              <div class="domain-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                  <path
+                    d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                </svg>
+              </div>
+              <h3>Culture</h3>
+              <p>Festivals associatifs, ateliers d'art, médiation du patrimoine et théâtre citoyen.</p>
+              <span class="domain-count" id="count-culture">– missions</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Carrousel des missions à la une -->
+      <section class="section-block" aria-labelledby="titre-carrousel">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="titre-carrousel">Missions à la une cette semaine</h2>
+              <p class="section-desc">Des initiatives urgentes et à fort impact près de votre campus.</p>
+            </div>
+            <div class="carousel-controls">
+              <button type="button" class="btn btn-icon" id="carousel-prev"
+                aria-label="Mission précédente">&#10094;</button>
+              <button type="button" class="btn btn-icon" id="carousel-toggle" aria-label="Mettre en pause le carrousel"
+                title="Pause / Lecture">&#10074;&#10074;</button>
+              <button type="button" class="btn btn-icon" id="carousel-next"
+                aria-label="Mission suivante">&#10095;</button>
+            </div>
+          </div>
+
+          <div class="carousel-wrapper" id="carousel-a-la-une" aria-roledescription="carrousel">
+            <div class="carousel-track" id="carousel-track">
+              <!-- Rempli dynamiquement en JavaScript -->
+            </div>
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Sélectionner une mission à la une">
+              <!-- Points générés en JavaScript -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vidéo de présentation HTML5 + Missions recommandées -->
+      <section class="section-block section-alt" aria-labelledby="titre-video-recommandees">
+        <div class="container">
+          <div class="spotlight-grid">
+            <article class="video-panel">
+              <h2 id="titre-video-recommandees">Découvrir l'esprit bénévole en vidéo</h2>
+              <p>Une présentation rapide de l'engagement étudiant local et du fonctionnement des missions solidaires sur
+                VolunteerHub.</p>
+              <div class="video-frame">
+                <video id="video-presentation" controls poster="images/hero-banner.jpg" preload="metadata">
+                  <source src="video/presentation-volunteerhub.webm" type="video/webm">
+                  <source src="video/presentation-volunteerhub.mp4" type="video/mp4">
+                  <div class="errmsg">
+                    <p>Votre navigateur ne peut pas afficher la vidéo. Placez un fichier
+                      <code>presentation-volunteerhub.mp4</code> dans le dossier <code>video/</code>.
+                    </p>
+                  </div>
+                </video>
+              </div>
+              <p class="video-note">
+                <small>Astuce : remplacez <code>video/presentation-volunteerhub.mp4</code> par votre propre vidéo de
+                  présentation si vous le souhaitez.</small>
+              </p>
+            </article>
+
+            <aside class="why-panel">
+              <h3>Votre parcours bénévole en 3 étapes</h3>
+              <ol class="steps-list">
+                <li>
+                  <strong>Explorez selon vos disponibilités</strong>
+                  <span>Filtrez par cause, ville, créneau ou durée pour trouver la mission idéale.</span>
+                </li>
+                <li>
+                  <strong>Réservez votre place en 30 secondes</strong>
+                  <span>Découvrez les compétences utiles et confirmez votre engagement sans friction.</span>
+                </li>
+                <li>
+                  <strong>Valorisez vos heures et badges</strong>
+                  <span>Suivez automatiquement votre cumul d'heures et éditez votre attestation.</span>
+                </li>
+              </ol>
+              <button type="button" class="btn btn-primary" data-goto="missions">Explorer tout le catalogue</button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Missions recommandées (insertion dynamique) -->
+      <section class="section-block" aria-labelledby="titre-recommandees">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="titre-recommandees">Missions recommandées pour vous</h2>
+              <p class="section-desc">Un aperçu rapide de 4 missions solidaires dans les différents domaines.</p>
+            </div>
+            <button type="button" class="btn btn-outline" data-goto="missions">Explorer tout le catalogue &rarr;</button>
+          </div>
+          <div class="cards-grid" id="accueil-missions-grid">
+            <!-- Cartes insérées dynamiquement par JavaScript -->
+          </div>
+
+          <!-- Témoignage fictif d'étudiant bénévole -->
+          <aside class="testimonial-card" aria-label="Témoignage étudiant">
+            <img src="images/mission-education.jpg" alt="Portrait d'étudiante bénévole" class="avatar">
+            <div class="testimonial-body">
+              <blockquote>
+                <q>Grâce à VolunteerHub, j'ai pu rejoindre une mission de soutien scolaire à Monastir en deux minutes et
+                  suivre mes 8 heures de bénévolat ce semestre.</q>
+              </blockquote>
+              <cite>— Amira Mansouri, étudiante en génie logiciel (témoignage fictif)</cite>
+            </div>
+          </aside>
+
+          <!-- Bandeau partenaires défilant (inspiré de VolunteerHub) -->
+          <div class="partners-bar" aria-label="Associations partenaires">
+            <p class="partners-label">Ils font confiance à notre réseau solidaire :</p>
+            <div class="partners-marquee">
+              <div class="partners-track">
+                <ul class="partners-logos">
+                  <li class="partner-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+                    Horizon Vert Sousse
+                  </li>
+                  <li class="partner-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#006bb6" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    Savoir Partagé
+                  </li>
+                  <li class="partner-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#be123c" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    Cœur Solidaire
+                  </li>
+                  <li class="partner-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7e22ce" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+                    Arts &amp; Citoyenneté
+                  </li>
+                  <li class="partner-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    Santé Campus
+                  </li>
+                  <li class="partner-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" aria-hidden="true"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+                    Littoral Propre
+                  </li>
+                </ul>
+                <ul class="partners-logos" aria-hidden="true">
+                  <li class="partner-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+                    Horizon Vert Sousse
+                  </li>
+                  <li class="partner-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#006bb6" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    Savoir Partagé
+                  </li>
+                  <li class="partner-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#be123c" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    Cœur Solidaire
+                  </li>
+                  <li class="partner-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7e22ce" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+                    Arts &amp; Citoyenneté
+                  </li>
+                  <li class="partner-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    Santé Campus
+                  </li>
+                  <li class="partner-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+                    Littoral Propre
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- =========================================================
+         PAGE 2 : CATALOGUE DES MISSIONS
+         ========================================================= -->
+    <section id="page-missions" class="page-view" aria-labelledby="titre-catalogue" hidden>
+      <div class="container page-container">
+        <header class="page-header">
+          <div>
+            <span class="page-kicker">Catalogue solidaire</span>
+            <h1 id="titre-catalogue">Trouvez votre prochaine mission</h1>
+            <p>Affinez par mot-clé, cause, ville ou disponibilité en un instant.</p>
+          </div>
+          <output class="results-pill" id="compteur-resultats"
+            for="filtre-recherche filtre-domaine filtre-ville filtre-periode filtre-mois filtre-duree" aria-live="polite">– missions trouvées</output>
+        </header>
+
+        <!-- Filtres rapides par domaine -->
+        <div class="quick-pills" id="quick-domain-pills" role="group" aria-label="Filtre rapide par domaine">
+          <button type="button" class="tab-btn is-active" data-quick-domain="tous">Toutes</button>
+          <button type="button" class="tab-btn" data-quick-domain="environnement">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+            Environnement
+          </button>
+          <button type="button" class="tab-btn" data-quick-domain="éducation">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Éducation
+          </button>
+          <button type="button" class="tab-btn" data-quick-domain="solidarité">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            Solidarité
+          </button>
+          <button type="button" class="tab-btn" data-quick-domain="culture">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+            Culture
+          </button>
+        </div>
+
+        <!-- Barre de recherche et filtres multicritères -->
+        <section class="filters-card" aria-label="Filtres de recherche des missions">
+          <form id="form-filtres-missions" class="filters-grid" onsubmit="return false;">
+            <div class="form-group filter-search">
+              <label for="filtre-recherche">Recherche instantanée</label>
+              <input type="text" id="filtre-recherche" name="recherche" list="recherche-suggestions"
+                placeholder="Titre, association, mot-clé...">
+              <datalist id="recherche-suggestions">
+                <option value="Sousse">
+                <option value="Tunis">
+                <option value="Monastir">
+                <option value="Sfax">
+                <option value="Nabeul">
+                <option value="Plage">
+                <option value="Soutien scolaire">
+                <option value="Solidaires">
+                <option value="Culture">
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <label for="filtre-domaine">Domaine</label>
+              <select id="filtre-domaine" name="domaine">
+                <option value="tous">Tous les domaines</option>
+                <option value="environnement">Environnement</option>
+                <option value="éducation">Éducation</option>
+                <option value="solidarité">Solidarité</option>
+                <option value="culture">Culture</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filtre-ville">Ville</label>
+              <select id="filtre-ville" name="ville">
+                <option value="toutes">Toutes les villes</option>
+                <!-- Rempli dynamiquement -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filtre-periode">Créneau</label>
+              <select id="filtre-periode" name="periode">
+                <option value="toutes">Toutes les périodes</option>
+                <option value="Matin">Matin</option>
+                <option value="Après-midi">Après-midi</option>
+                <option value="Journée complète">Journée complète</option>
+                <option value="Week-end">Week-end</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filtre-mois">Période (mois)</label>
+              <select id="filtre-mois" name="mois">
+                <option value="toutes">Tous les mois</option>
+                <option value="2026-12">Décembre 2026</option>
+                <option value="2027-01">Janvier 2027</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filtre-duree">Durée</label>
+              <select id="filtre-duree" name="duree">
+                <option value="toutes">Toutes les durées</option>
+                <option value="courte">Courte (&le; 3 h)</option>
+                <option value="moyenne">Moyenne (4 h - 5 h)</option>
+                <option value="longue">Longue (&ge; 6 h)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="tri-missions">Tri chronologique</label>
+              <select id="tri-missions" name="tri">
+                <option value="date-asc">Date : plus proche d'abord</option>
+                <option value="date-desc">Date : plus lointaine d'abord</option>
+                <option value="places-desc">Places restantes (décroissant)</option>
+              </select>
+            </div>
+
+            <div class="filter-actions">
+              <button type="button" class="btn btn-outline" id="btn-reset-filtres">Réinitialiser</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- État vide -->
+        <div class="empty-state" id="missions-vide" hidden>
+          <h3>Aucune mission trouvée</h3>
+          <p>Essayez de modifier vos critères de recherche ou de réinitialiser les filtres.</p>
+          <button type="button" class="btn btn-primary" id="btn-reset-vide">Réinitialiser tous les filtres</button>
+        </div>
+
+        <!-- Grille du catalogue -->
+        <div class="cards-grid" id="catalogue-missions-grid">
+          <!-- Cartes générées dynamiquement -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3 : INSCRIPTION À UNE MISSION
+         ========================================================= -->
+    <section id="page-inscription" class="page-view" aria-labelledby="titre-inscription" hidden>
+      <div class="container page-container">
+        <div class="breadcrumb-bar">
+          <button type="button" class="btn btn-text" data-goto="missions">&larr; Retour au catalogue des
+            missions</button>
+        </div>
+
+        <header class="page-header">
+          <div>
+            <span class="page-kicker">Engagement en 30 secondes</span>
+            <h1 id="titre-inscription">Rejoindre une mission solidaire</h1>
+            <p>Vérifiez les détails de l'action ci-contre puis validez votre participation.</p>
+          </div>
+        </header>
+
+        <!-- Disposition en 2 colonnes : fiche mission (gauche) / formulaire (droite) -->
+        <div class="inscription-layout">
+
+          <!-- Colonne 1 : Fiche mission détaillée -->
+          <article class="mission-detail-card" id="fiche-mission-detail" aria-live="polite">
+            <!-- Contenu rempli dynamiquement par JavaScript -->
+          </article>
+
+          <!-- Colonne 2 : Formulaire d'inscription -->
+          <section class="form-card" aria-labelledby="titre-form-inscription">
+            <h2 id="titre-form-inscription">Formulaire de participation</h2>
+            <ol class="stepper" aria-label="Étapes d'inscription">
+              <li class="is-active" id="step-1">1. Saisie</li>
+              <li id="step-2">2. Récapitulatif</li>
+              <li id="step-3">3. Confirmation</li>
+            </ol>
+
+            <form id="form-inscription" novalidate>
+              <fieldset class="form-fieldset">
+                <legend>Mission sélectionnée</legend>
+                <div class="form-group">
+                  <label for="inscription-mission-select">Choisir ou changer de mission <span
+                      class="req">*</span></label>
+                  <select id="inscription-mission-select" name="missionId" required>
+                    <!-- Options générées dynamiquement -->
+                  </select>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-fieldset">
+                <legend>Vos coordonnées et disponibilité</legend>
+
+                <div class="form-group">
+                  <label for="insc-nom">Nom complet <span class="req">*</span></label>
+                  <input type="text" id="insc-nom" name="nom" placeholder="Ex : Salma Ben Ali" required>
+                  <span class="error-msg" id="err-insc-nom" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="insc-email">Adresse e-mail étudiante ou personnelle <span class="req">*</span></label>
+                  <input type="email" id="insc-email" name="email" placeholder="Ex : salma.benali@polytechnicien.tn"
+                    required>
+                  <span class="error-msg" id="err-insc-email" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="insc-disponibilite">Disponibilité <span class="req">*</span></label>
+                  <select id="insc-disponibilite" name="disponibilite" required>
+                    <option value="">-- Sélectionnez votre créneau --</option>
+                    <option value="Matin (08h - 12h)">Matin (08h - 12h)</option>
+                    <option value="Après-midi (14h - 18h)">Après-midi (14h - 18h)</option>
+                    <option value="Journée complète">Journée complète</option>
+                    <option value="Week-end uniquement">Week-end uniquement</option>
+                    <option value="Flexible">Flexible selon les besoins</option>
+                  </select>
+                  <span class="error-msg" id="err-insc-disponibilite" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <div class="label-row">
+                    <label for="insc-motivation">Motivation courte <span class="req">*</span></label>
+                    <small id="compteur-motivation" class="char-counter">0 / 250 caractères (min. 15)</small>
+                  </div>
+                  <textarea id="insc-motivation" name="motivation" rows="4" cols="40"
+                    placeholder="Expliquez brièvement pourquoi cette mission vous motive et ce que vous souhaitez apporter..."></textarea>
+                  <span class="error-msg" id="err-insc-motivation" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <span class="field-label">Expérience en bénévolat</span>
+                  <div class="radio-group">
+                    <label class="choice-label"><input type="radio" name="experience" value="Première mission"
+                        checked="checked"> Première mission</label>
+                    <label class="choice-label"><input type="radio" name="experience" value="Déjà bénévole"> Déjà
+                      bénévole</label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="choice-label">
+                    <input type="checkbox" id="insc-engagement" name="engagement" value="oui">
+                    Je m'engage à prévenir l'association en cas d'empêchement <span class="req">*</span>
+                  </label>
+                  <span class="error-msg" id="err-insc-engagement" role="alert"></span>
+                </div>
+              </fieldset>
+
+              <!-- Alerte globale (doublon ou complet) -->
+              <div class="form-alert form-alert-error" id="insc-alerte-globale" role="alert" hidden></div>
+
+              <div class="form-actions-row">
+                <button type="submit" class="btn btn-primary" id="btn-previsualiser-insc">Vérifier le
+                  récapitulatif</button>
+                <button type="reset" class="btn btn-outline" id="btn-reset-insc">Effacer</button>
+              </div>
+            </form>
+
+            <!-- Récapitulatif avant confirmation -->
+            <div class="recap-box" id="bloc-recap-inscription" hidden>
+              <h3>Récapitulatif de votre inscription</h3>
+              <dl class="recap-list" id="contenu-recap-inscription"></dl>
+              <p class="recap-note">En confirmant, votre participation sera enregistrée localement (simulation) et 1
+                place sera décomptée.</p>
+              <div class="form-actions-row">
+                <button type="button" class="btn btn-primary" id="btn-confirmer-insc">Confirmer mon inscription</button>
+                <button type="button" class="btn btn-outline" id="btn-modifier-insc">Modifier les informations</button>
+              </div>
+            </div>
+
+            <!-- Message de confirmation -->
+            <div class="form-alert form-alert-success" id="insc-confirmation" role="status" hidden>
+              <h3>Inscription enregistrée avec succès (simulation)</h3>
+              <p id="insc-confirmation-texte"></p>
+              <div class="form-actions-row">
+                <button type="button" class="btn btn-primary" data-goto="participations">Voir mes
+                  participations</button>
+                <button type="button" class="btn btn-outline" data-goto="missions">Chercher une autre mission</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4 : MES PARTICIPATIONS
+         ========================================================= -->
+    <section id="page-participations" class="page-view" aria-labelledby="titre-participations" hidden>
+      <div class="container page-container">
+        <header class="page-header">
+          <div>
+            <span class="page-kicker">Mon espace bénévole</span>
+            <h1 id="titre-participations">Mes participations &amp; Impact</h1>
+            <p>Suivez vos missions à venir, mesurez vos heures validées et téléchargez votre attestation.</p>
+          </div>
+          <div class="header-tools">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-ouvrir-attestation">Générer mon
+              attestation</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-reset-demo"
+              title="Restaurer les données fictives initiales">Réinitialiser la démo</button>
+          </div>
+        </header>
+
+        <!-- Cartes de synthèse -->
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span class="summary-label">Total participations</span>
+            <strong class="summary-value" id="stat-total">0</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Missions à venir</span>
+            <strong class="summary-value text-teal" id="stat-avenir">0</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Missions terminées</span>
+            <strong class="summary-value text-blue" id="stat-terminees">0</strong>
+          </article>
+          <article class="summary-card summary-highlight">
+            <span class="summary-label">Heures de bénévolat (terminées)</span>
+            <output class="summary-value" id="stat-heures">0 h</output>
+            <div class="goal-wrap">
+              <progress id="progress-objectif-heures" value="0" max="20"></progress>
+              <small id="texte-objectif-heures">Objectif semestre : 0 / 20 h</small>
+            </div>
+          </article>
+        </div>
+
+        <!-- Badges d'impact bénévole (débloqués selon les heures) -->
+        <section class="badges-section" aria-label="Badges d'impact bénévole">
+          <div class="badges-grid" id="grille-badges-benevole">
+            <!-- Généré dynamiquement par JavaScript -->
+          </div>
+        </section>
+
+        <!-- Filtres par statut -->
+        <div class="status-toolbar">
+          <div class="status-tabs" role="group" aria-label="Filtrer les participations par statut">
+            <button type="button" class="tab-btn is-active" data-statut-filter="toutes">Toutes</button>
+            <button type="button" class="tab-btn" data-statut-filter="à venir">À venir</button>
+            <button type="button" class="tab-btn" data-statut-filter="terminée">Terminées</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-goto="missions">+ Ajouter une mission</button>
+        </div>
+
+        <!-- Tableau responsive des participations -->
+        <div class="table-wrapper">
+          <table class="participations-table" id="tableau-participations">
+            <caption>Liste de vos inscriptions locales sauvegardées dans <code>LocalStorage</code></caption>
+            <thead>
+              <tr>
+                <th>Mission</th>
+                <th>Association</th>
+                <th>Domaine</th>
+                <th>Date</th>
+                <th>Durée</th>
+                <th>Disponibilité</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-participations">
+              <!-- Lignes générées par JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="participations-vide" hidden>
+          <h3>Aucune participation dans cette catégorie</h3>
+          <p>Explorez le catalogue pour vous inscrire à votre prochaine mission solidaire.</p>
+          <button type="button" class="btn btn-primary" data-goto="missions">Trouver une mission</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 5 : ASSOCIATIONS & CONTACT
+         ========================================================= -->
+    <section id="page-associations" class="page-view" aria-labelledby="titre-associations" hidden>
+      <div class="container page-container">
+        <header class="page-header">
+          <div>
+            <span class="page-kicker">Écosystème solidaire</span>
+            <h1 id="titre-associations">Associations partenaires &amp; Support</h1>
+            <p>Explorez les organisations engagées sur le terrain, parcourez la FAQ ou écrivez à notre équipe.</p>
+          </div>
+        </header>
+
+        <!-- Recherche d'association -->
+        <section class="filters-card" aria-label="Rechercher une association">
+          <div class="assoc-search-bar">
+            <div class="form-group">
+              <label for="recherche-association">Rechercher une association par nom ou ville</label>
+              <input type="text" id="recherche-association" placeholder="Ex : Horizon Vert, Éducation, Sousse...">
+            </div>
+            <div class="form-group">
+              <label for="filtre-assoc-domaine">Filtrer par domaine</label>
+              <select id="filtre-assoc-domaine">
+                <option value="tous">Tous les domaines</option>
+                <option value="environnement">Environnement</option>
+                <option value="éducation">Éducation</option>
+                <option value="solidarité">Solidarité</option>
+                <option value="culture">Culture</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grille des associations -->
+        <div class="cards-grid" id="grille-associations">
+          <!-- Fiches générées par JavaScript -->
+        </div>
+
+        <div class="empty-state" id="associations-vide" hidden>
+          <h3>Aucune association ne correspond à votre recherche</h3>
+          <p>Essayez un autre nom ou réinitialisez le filtre par domaine.</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- FAQ + Formulaire de contact -->
+        <div class="contact-faq-grid" id="section-contact">
+
+          <!-- FAQ interactive -->
+          <section class="faq-card" aria-labelledby="titre-faq">
+            <h2 id="titre-faq">Questions fréquentes (FAQ)</h2>
+            <div class="faq-list" id="faq-liste">
+              <details class="faq-item" open>
+                <summary>Comment fonctionne l'inscription à une mission sur VolunteerHub ?</summary>
+                <p>Sélectionnez une mission dans le catalogue, vérifiez les places restantes et remplissez le formulaire
+                  d'inscription. Vos données sont enregistrées localement dans votre navigateur (simulation sans
+                  serveur).</p>
+              </details>
+              <details class="faq-item">
+                <summary>Puis-je annuler une participation si j'ai un empêchement ?</summary>
+                <p>Oui ! Rendez-vous dans l'onglet <strong>Mes participations</strong>. Toutes les missions ayant le
+                  statut « À venir » peuvent être annulées après confirmation, ce qui libère immédiatement la place
+                  correspondante.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Comment sont calculées mes heures de bénévolat ?</summary>
+                <p>Le compteur additionne automatiquement la durée des missions marquées comme « Terminée ». Les
+                  missions « À venir » ne sont pas encore comptabilisées dans le total validé.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Le site envoie-t-il de vrais e-mails aux associations ?</summary>
+                <p>Non. Ce projet académique fonctionne 100 % côté client (HTML5, CSS3, JavaScript et
+                  <code>LocalStorage</code>). Toutes les actions sont des simulations pédagogiques.
+                </p>
+              </details>
+            </div>
+          </section>
+
+          <!-- Formulaire de contact -->
+          <section class="form-card" aria-labelledby="titre-contact">
+            <h2 id="titre-contact">Contacter l'équipe VolunteerHub</h2>
+            <p class="section-desc">Une question ou une proposition d'association partenaire ? Écrivez-nous ci-dessous.
+            </p>
+
+            <form id="form-contact" novalidate>
+              <div class="form-group">
+                <label for="contact-nom">Votre nom <span class="req">*</span></label>
+                <input type="text" id="contact-nom" name="nom" placeholder="Ex : Youssef Trabelsi" required>
+                <span class="error-msg" id="err-contact-nom" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email">Votre e-mail <span class="req">*</span></label>
+                <input type="email" id="contact-email" name="email" placeholder="Ex : youssef@exemple.tn" required>
+                <span class="error-msg" id="err-contact-email" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-sujet">Sujet <span class="req">*</span></label>
+                <select id="contact-sujet" name="sujet" required>
+                  <option value="">-- Choisissez un sujet --</option>
+                  <option value="Renseignement mission">Renseignement sur une mission</option>
+                  <option value="Proposer une association">Proposer une association partenaire</option>
+                  <option value="Attestation bénévolat">Question sur le suivi des heures</option>
+                  <option value="Autre">Autre demande</option>
+                </select>
+                <span class="error-msg" id="err-contact-sujet" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">Message <span class="req">*</span></label>
+                <textarea id="contact-message" name="message" rows="4" cols="40"
+                  placeholder="Rédigez votre message (minimum 10 caractères)..."></textarea>
+                <span class="error-msg" id="err-contact-message" role="alert"></span>
+              </div>
+
+              <div class="form-actions-row">
+                <button type="submit" class="btn btn-primary">Envoyer le message</button>
+                <button type="reset" class="btn btn-outline" id="btn-reset-contact">Réinitialiser</button>
+              </div>
+            </form>
+
+            <div class="form-alert form-alert-success" id="contact-confirmation" role="status" hidden>
+              <h4>Message enregistré localement (simulation)</h4>
+              <p id="contact-confirmation-texte"></p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modale de détails de mission (<dialog> HTML5) -->
+  <dialog id="modal-mission" class="vh-dialog" aria-labelledby="modal-mission-titre">
+    <div class="dialog-box">
+      <div class="dialog-header">
+        <h2 id="modal-mission-titre">Détails de la mission</h2>
+        <button type="button" class="btn btn-icon" id="modal-close-btn" aria-label="Fermer la fenêtre">&times;</button>
+      </div>
+      <div id="modal-mission-corps" class="dialog-body"></div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-outline" id="modal-btn-fermer">Fermer</button>
+        <button type="button" class="btn btn-primary" id="modal-btn-inscrire">S'inscrire à cette mission</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modale de confirmation d'annulation -->
+  <dialog id="modal-annulation" class="vh-dialog" aria-labelledby="modal-annul-titre">
+    <div class="dialog-box dialog-box-sm">
+      <div class="dialog-header">
+        <h2 id="modal-annul-titre">Confirmer l'annulation</h2>
+        <button type="button" class="btn btn-icon" id="annul-close-btn" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p id="modal-annul-message">Voulez-vous vraiment annuler votre participation à cette mission ?</p>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-outline" id="annul-btn-non">Conserver</button>
+        <button type="button" class="btn btn-danger" id="annul-btn-oui">Oui, annuler</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modale d'attestation de bénévolat simulée (<dialog> + window.print) -->
+  <dialog id="modal-attestation" class="vh-dialog" aria-labelledby="modal-attest-titre">
+    <div class="dialog-box">
+      <div class="dialog-header">
+        <h2 id="modal-attest-titre">Attestation de bénévolat (Simulation)</h2>
+        <button type="button" class="btn btn-icon" id="attest-close-btn" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <article class="attestation-card" id="contenu-attestation">
+          <!-- Rempli dynamiquement en JavaScript -->
+        </article>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-outline" id="attest-btn-fermer">Fermer</button>
+        <button type="button" class="btn btn-primary" id="attest-btn-imprimer">Imprimer / PDF</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Notification toast locale -->
+  <div id="toast-notification" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Bouton retour en haut -->
+  <button type="button" id="btn-retour-haut" class="back-to-top" aria-label="Retour en haut de la page" hidden>&#8593;</button>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>VolunteerHub</h3>
+        <p>Plateforme académique de mise en relation bénévole entre étudiants et associations locales (Sujet 04).</p>
+        <p class="footer-contact-info">
+          <strong>Contactez-nous</strong><br>
+          +216 73 000 000<br>
+          <a href="mailto:contact@volunteerhub-sousse.tn">contact@volunteerhub-sousse.tn</a>
+        </p>
+      </div>
+      <div>
+        <h4>Plateforme</h4>
+        <ul class="footer-links">
+          <li><a href="#accueil" data-page="accueil">Accueil</a></li>
+          <li><a href="#missions" data-page="missions">Catalogue des missions</a></li>
+          <li><a href="#participations" data-page="participations">Mes participations</a></li>
+          <li><a href="#associations" data-page="associations">Associations partenaires</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="#contact" data-page="contact">Foire aux questions (FAQ)</a></li>
+          <li><a href="#contact" data-page="contact">Support &amp; Contact</a></li>
+          <li><a href="#missions" data-goto-domain="environnement">Missions Environnement</a></li>
+          <li><a href="#missions" data-goto-domain="solidarité">Missions Solidarité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informations projet</h4>
+        <address>
+          Polytechnique Sousse — Développement Web 1<br>
+          Année universitaire 2026–2027<br>
+          <small>Données fictives — Persistance <code>LocalStorage</code></small>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div class="footer-socials" aria-label="Réseaux sociaux (fictifs)">
+          <a href="#contact" data-page="contact" aria-label="Facebook">f</a>
+          <a href="#contact" data-page="contact" aria-label="X / Twitter">𝕏</a>
+          <a href="#contact" data-page="contact" aria-label="LinkedIn">in</a>
+          <a href="#contact" data-page="contact" aria-label="YouTube">&#9654;</a>
+        </div>
+        <p>&copy; 2026 VolunteerHub — Projet pédagogique HTML5, CSS3 &amp; JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
