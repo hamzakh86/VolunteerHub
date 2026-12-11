@@ -1,4 +1,3 @@
-
 "use strict";
 
 /* ------------------------------------------------------------
@@ -404,7 +403,7 @@ const PARTICIPATIONS_DEMO = [
     disponibilite: "Matin (08h - 12h)",
     motivation: "Passionnée par l'écologie urbaine et le reboisement local.",
     dateInscription: "2026-11-18",
-    statut: "terminée"
+    statut: "à venir"
   },
   {
     id: "part-demo-2",
@@ -414,7 +413,7 @@ const PARTICIPATIONS_DEMO = [
     disponibilite: "Après-midi (14h - 18h)",
     motivation: "Partager mes connaissances informatiques avec les lycéens.",
     dateInscription: "2026-11-29",
-    statut: "terminée"
+    statut: "à venir"
   },
   {
     id: "part-demo-3",
@@ -424,7 +423,7 @@ const PARTICIPATIONS_DEMO = [
     disponibilite: "Week-end uniquement",
     motivation: "Animer des ateliers créatifs pour les enfants de la médina.",
     dateInscription: "2026-12-02",
-    statut: "terminée"
+    statut: "à venir"
   },
   {
     id: "part-demo-4",
@@ -448,8 +447,8 @@ const PARTICIPATIONS_DEMO = [
   }
 ];
 
-const CLE_PLACES = "volunteerhub_places_v1";
-const CLE_PARTICIPATIONS = "volunteerhub_participations_v1";
+const CLE_PLACES = "volunteerhub_places_v2";
+const CLE_PARTICIPATIONS = "volunteerhub_participations_v2";
 const CLE_MESSAGES = "volunteerhub_messages_v1";
 
 /* ------------------------------------------------------------
@@ -466,6 +465,13 @@ let brouillonInscription = null;
 let carouselIndex = 0;
 let carouselInterval = null;
 let carouselEnPause = false;
+
+/* Copie chaque objet : modifier une participation ne change pas les données de départ */
+function copierParticipationsDemo() {
+  return PARTICIPATIONS_DEMO.map(function (p) {
+    return Object.assign({}, p);
+  });
+}
 
 function chargerDonneesLocales() {
   // 1. Places restantes des missions
@@ -493,11 +499,11 @@ function chargerDonneesLocales() {
     if (brutPart) {
       participations = JSON.parse(brutPart);
     } else {
-      participations = PARTICIPATIONS_DEMO.slice();
+      participations = copierParticipationsDemo();
       localStorage.setItem(CLE_PARTICIPATIONS, JSON.stringify(participations));
     }
   } catch (e) {
-    participations = PARTICIPATIONS_DEMO.slice();
+    participations = copierParticipationsDemo();
   }
 }
 
@@ -513,19 +519,22 @@ function sauvegarderParticipations() {
   localStorage.setItem(CLE_PARTICIPATIONS, JSON.stringify(participations));
 }
 
+/* Vrai si le jour de la mission est déjà passé */
+function estMissionPassee(m) {
+  const morceaux = m.date.split("-");
+  const dateMission = new Date(morceaux[0], morceaux[1] - 1, morceaux[2]);
+  const maintenant = new Date();
+  const aujourdhui = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate());
+  return dateMission < aujourdhui;
+}
+
 /* Statut d'une participation, CALCULÉ à partir de la date de la mission :
    une mission dont le jour est passé est « terminée » automatiquement.
    Sinon on garde le statut enregistré (« à venir », ou « terminée » si
    l'étudiant a utilisé le bouton de démonstration « Marquer terminée »). */
 function statutParticipation(p) {
   const m = trouverMissionParId(p.missionId);
-  if (m) {
-    const morceaux = m.date.split("-");
-    const dateMission = new Date(morceaux[0], morceaux[1] - 1, morceaux[2]);
-    const maintenant = new Date();
-    const aujourdhui = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate());
-    if (dateMission < aujourdhui) return "terminée";
-  }
+  if (m && estMissionPassee(m)) return "terminée";
   return p.statut;
 }
 
@@ -624,7 +633,7 @@ function mettreAJourIndicateursAccueil() {
   };
 
   for (const m of missions) {
-    if (m.placesRestantes > 0) {
+    if (m.placesRestantes > 0 && !estMissionPassee(m)) {
       missionsDispo += 1;
       totalPlaces += m.placesRestantes;
     }
@@ -698,8 +707,8 @@ function initialiserCarrousel() {
     const btnInscrire = document.createElement("button");
     btnInscrire.type = "button";
     btnInscrire.className = "btn btn-primary";
-    btnInscrire.textContent = mission.placesRestantes > 0 ? "Participer à cette mission" : "Mission complète";
-    btnInscrire.disabled = mission.placesRestantes === 0;
+    btnInscrire.textContent = estMissionPassee(mission) ? "Mission passée" : mission.placesRestantes > 0 ? "Participer à cette mission" : "Mission complète";
+    btnInscrire.disabled = mission.placesRestantes === 0 || estMissionPassee(mission);
     btnInscrire.addEventListener("click", function () {
       ouvrirInscriptionMission(mission.id);
     });
@@ -866,8 +875,8 @@ function creerCarteMissionElement(mission) {
   const btnSinscrire = document.createElement("button");
   btnSinscrire.type = "button";
   btnSinscrire.className = "btn btn-primary btn-sm";
-  btnSinscrire.textContent = mission.placesRestantes > 0 ? "S'inscrire" : "Complet";
-  btnSinscrire.disabled = mission.placesRestantes === 0;
+  btnSinscrire.textContent = estMissionPassee(mission) ? "Passée" : mission.placesRestantes > 0 ? "S'inscrire" : "Complet";
+  btnSinscrire.disabled = mission.placesRestantes === 0 || estMissionPassee(mission);
   btnSinscrire.addEventListener("click", function () {
     ouvrirInscriptionMission(mission.id);
   });
@@ -1056,8 +1065,8 @@ function ouvrirModaleMission(missionId) {
   corps.appendChild(ulComp);
 
   const btnInscrire = document.getElementById("modal-btn-inscrire");
-  btnInscrire.disabled = m.placesRestantes === 0;
-  btnInscrire.textContent = m.placesRestantes > 0 ? "S'inscrire à cette mission" : "Mission complète";
+  btnInscrire.disabled = m.placesRestantes === 0 || estMissionPassee(m);
+  btnInscrire.textContent = estMissionPassee(m) ? "Mission passée" : m.placesRestantes > 0 ? "S'inscrire à cette mission" : "Mission complète";
   btnInscrire.onclick = function () {
     dialog.close();
     ouvrirInscriptionMission(m.id);
@@ -1086,7 +1095,7 @@ function initialiserPageInscription(missionId) {
     const opt = document.createElement("option");
     opt.value = m.id;
     const etat = m.placesRestantes === 0 ? " [Complet]" : " (" + m.placesRestantes + " places)";
-    opt.textContent = m.titre + " — " + m.ville + etat;
+    opt.textContent = m.titre + " — " + m.ville + (estMissionPassee(m) ? " [Passée]" : etat);
     if (m.id === missionId) {
       opt.selected = true;
     }
@@ -1249,6 +1258,13 @@ function validerFormulaireInscription(event) {
   const mission = trouverMissionParId(missionId);
   if (!mission) return;
 
+  // Contrôle de la date
+  if (estMissionPassee(mission)) {
+    alerte.textContent = "Désolé, la date de cette mission est passée. Veuillez en choisir une autre.";
+    alerte.hidden = false;
+    return;
+  }
+
   // Contrôle de la capacité
   if (mission.placesRestantes <= 0) {
     alerte.textContent = "Désolé, cette mission est complète (0 place restante). Veuillez en choisir une autre.";
@@ -1308,7 +1324,7 @@ function validerFormulaireInscription(event) {
 function confirmerInscriptionLocale() {
   if (!brouillonInscription) return;
   const mission = trouverMissionParId(brouillonInscription.missionId);
-  if (!mission || mission.placesRestantes <= 0) return;
+  if (!mission || mission.placesRestantes <= 0 || estMissionPassee(mission)) return;
 
   const aujourdhui = new Date();
   const dateStr = aujourdhui.toISOString().substring(0, 10);
@@ -1320,6 +1336,7 @@ function confirmerInscriptionLocale() {
     email: brouillonInscription.email,
     disponibilite: brouillonInscription.disponibilite,
     motivation: brouillonInscription.motivation,
+    experience: brouillonInscription.experience,
     dateInscription: dateStr,
     statut: "à venir"
   };
@@ -1547,11 +1564,29 @@ function afficherBadgesImpact(heures) {
 }
 
 function ouvrirAttestationSimulee() {
-  const heures = calculerHeuresTerminees();
-  const nbTerminees = participations.filter(function (p) {
-    return statutParticipation(p) === "terminée";
-  }).length;
-  const nomBenevole = participations.length > 0 ? participations[0].nom : "Étudiant(e) Bénévole";
+  if (participations.length === 0) {
+    afficherToast("Aucune participation enregistrée.");
+    return;
+  }
+
+  // Sans compte utilisateur, on prend la personne de la dernière inscription
+  const benevole = participations[participations.length - 1];
+  const terminees = participations.filter(function (p) {
+    return p.email.toLowerCase() === benevole.email.toLowerCase() && statutParticipation(p) === "terminée";
+  });
+
+  if (terminees.length === 0) {
+    afficherToast("Aucune mission terminée pour " + benevole.nom + ".");
+    return;
+  }
+
+  let heures = 0;
+  for (const p of terminees) {
+    const m = trouverMissionParId(p.missionId);
+    if (m) heures += m.duree;
+  }
+  const nbTerminees = terminees.length;
+  const nomBenevole = benevole.nom;
   const dateJour = new Date().toLocaleDateString("fr-FR");
 
   const contenu = document.getElementById("contenu-attestation");
@@ -1848,6 +1883,12 @@ document.addEventListener("DOMContentLoaded", function () {
   // Clic sur les cartes de domaines sur l'accueil -> filtre le catalogue
   const cartesDomaine = document.querySelectorAll("[data-domain-filter]");
   for (const carte of cartesDomaine) {
+    carte.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        carte.click();
+      }
+    });
     carte.addEventListener("click", function () {
       const domaine = carte.getAttribute("data-domain-filter");
       reinitialiserFiltresCatalogue();
@@ -2026,6 +2067,7 @@ document.addEventListener("DOMContentLoaded", function () {
       e.preventDefault();
       const domaine = lien.getAttribute("data-goto-domain");
       const selectDomaine = document.getElementById("filtre-domaine");
+      reinitialiserFiltresCatalogue();
       if (selectDomaine && domaine) {
         selectDomaine.value = domaine;
         synchroniserPillsDomaine(domaine);
